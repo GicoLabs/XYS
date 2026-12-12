@@ -1,0 +1,20 @@
+XYS BUILD 0013 - UEFI BOOT ARTIFACT
+
+Architecture: x86-64 UEFI application
+Boot path: EFI/BOOT/BOOTX64.EFI
+Build: LLVM/Clang + LLD 23.1.5, freestanding C++20
+Tested: QEMU 11.1.0, Q35, 256 MiB, Intel E1000
+
+EFI image size: 107,008 bytes
+EFI SHA-256: 1710F66C6A0E9B829A599CB1053AC8B1112B9E4CFC095947E9DFA6499762EECD
+
+Verified in QEMU:
+- BootInfo v3, GDT, IDT, PMM, VMM and ACPI initialization
+- SHA-256, HMAC-SHA256, HKDF-SHA256 and AES-128-GCM test vectors
+- HMAC-DRBG seeded from UEFI RNG
+- X25519 RFC 7748 public-key and shared-secret vectors
+- TLS 1.3 ClientHello/SNI, ServerHello parsing, key schedule, Finished and AEAD record tests
+- E1000, DHCP, DNS and plain HTTP/1.1 GET with HTTP 200
+
+IMPORTANT LIMITATIONS:
+This is an experimental development build. TLS 1.3 is not yet connected to the TCP transport. Certificate parsing, trust-store and certificate-chain validation are not implemented. BROWZER supports plain HTTP only. TCP reliability and full HTML/CSS/JavaScript rendering are incomplete. QEMU E1000 is the only validated NIC.
