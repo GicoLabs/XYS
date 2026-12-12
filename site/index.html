@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07150f">
   <meta name="description" content="XYS is an independent x86-64 operating system built from the ground up in freestanding C++20.">
-  <title>XYS вЂ” An independent system</title>
+  <title>XYS  -  An independent system</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
     <nav aria-label="Main navigation">
       <a href="#system">System</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="https://github.com/GicoLabs/XYS">GitHub</a>
     </nav>
-    <a class="nav-cta" href="#build">Explore the build <span>в†—</span></a>
+    <a class="nav-cta" href="#build">Explore the build <span> - </span></a>
   </header>
 
   <main id="top">
@@ -27,7 +27,7 @@
         <div class="eyebrow"><span class="pulse"></span> INDEPENDENT OPERATING SYSTEM <span class="eyebrow-line"></span> BUILD 0013</div>
         <h1>A system built<br>from <em>the ground up.</em></h1>
         <p class="hero-lead">XYS is an independent x86-64 operating system engineered in freestanding C++20. Own kernel. Own memory management. Own network stack. No shortcuts disguised as an OS.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#system">Discover XYS <span>в†“</span></a><a class="button button-quiet" href="#build">Build information <span>в†—</span></a></div>
+        <div class="hero-actions"><a class="button button-primary" href="#system">Discover XYS <span> - </span></a><a class="button button-quiet" href="#build">Build information <span> - </span></a></div>
         <div class="hero-meta"><span><i></i> UEFI boot</span><span><i></i> x86-64</span><span><i></i> Freestanding C++20</span><span><i></i> QEMU verified</span></div>
       </div>
       <div class="hero-visual">
@@ -43,32 +43,32 @@
               <div class="terminal"><span class="terminal-muted">XYS://kernel</span><br><span class="terminal-green">[ OK ]</span> BOOTINFO V3 VALIDATED<br><span class="terminal-green">[ OK ]</span> MEMORY MANAGER READY<br><span class="terminal-green">[ OK ]</span> E1000 NETWORK ONLINE<br><span class="terminal-green">[ OK ]</span> HTTP RESPONSE 200<br><span class="terminal-cursor">_</span></div>
             </div>
           </div>
-          <div class="screen-footer"><span>FOREST GREEN INTERFACE</span><span>GOP 1280 Г— 800</span></div>
+          <div class="screen-footer"><span>FOREST GREEN INTERFACE</span><span>GOP 1280  -  800</span></div>
         </div>
         <div class="visual-caption"><span>01 / LIVE SYSTEM PREVIEW</span><span>QEMU-VERIFIED BUILD</span></div>
       </div>
-      <div class="hero-index">01 <span>вЂ”</span> SYSTEMS THAT START AT ZERO</div>
+      <div class="hero-index">01 <span> - </span> SYSTEMS THAT START AT ZERO</div>
     </section>
 
-    <section class="ticker" aria-label="Project principles"><div class="ticker-track"><span>NO HOSTED RUNTIME</span><b>вњі</b><span>NO FAKE SUBSYSTEMS</span><b>вњі</b><span>HARDWARE-LEVEL CONTROL</span><b>вњі</b><span>BUILT IN C++20</span><b>вњі</b><span>NO HOSTED RUNTIME</span><b>вњі</b><span>NO FAKE SUBSYSTEMS</span><b>вњі</b><span>HARDWARE-LEVEL CONTROL</span><b>вњі</b><span>BUILT IN C++20</span><b>вњі</b></div></section>
+    <section class="ticker" aria-label="Project principles"><div class="ticker-track"><span>NO HOSTED RUNTIME</span><b> - </b><span>NO FAKE SUBSYSTEMS</span><b> - </b><span>HARDWARE-LEVEL CONTROL</span><b> - </b><span>BUILT IN C++20</span><b> - </b><span>NO HOSTED RUNTIME</span><b> - </b><span>NO FAKE SUBSYSTEMS</span><b> - </b><span>HARDWARE-LEVEL CONTROL</span><b> - </b><span>BUILT IN C++20</span><b> - </b></div></section>
 
     <section class="section shell" id="system">
       <div class="section-heading"><div class="eyebrow">01 / THE SYSTEM</div><h2>Not a theme.<br><em>A real operating system.</em></h2></div>
       <div class="intro-grid"><p class="section-intro">XYS takes ownership after UEFI hands off control. From that point, the kernel manages its own descriptors, page tables, physical frames, devices and services.</p><div class="intro-note"><span class="note-number">001</span><p>Firmware gets the machine started.<br><strong>XYS takes it from there.</strong></p></div></div>
       <div class="feature-grid">
-        <article class="feature-card"><div class="feature-icon">вЊ</div><div class="feature-number">01 / KERNEL</div><h3>Independent core</h3><p>Freestanding C++20 kernel with versioned boot handoff, GDT, IDT, exception diagnostics and XYS-owned page tables.</p><span class="card-foot">x86-64 LONG MODE <b>в†—</b></span></article>
-        <article class="feature-card"><div class="feature-icon">в–¦</div><div class="feature-number">02 / MEMORY</div><h3>Memory ownership</h3><p>Physical frame allocator built from the UEFI memory map, with managed-frame tracking and allocation guards.</p><span class="card-foot">PMM + VMM <b>в†—</b></span></article>
-        <article class="feature-card"><div class="feature-icon">вЊЃ</div><div class="feature-number">03 / NETWORK</div><h3>Native networking</h3><p>QEMU E1000 driver, DMA rings, Ethernet, ARP, DHCP, DNS, a polling TCP client and HTTP/1.1.</p><span class="card-foot">LIVE HTTP / HTTPS IN DEVELOPMENT <b>в†—</b></span></article>
-        <article class="feature-card"><div class="feature-icon">в–¤</div><div class="feature-number">04 / BROWZER</div><h3>Built-in browser</h3><p>BROWZER resolves hostnames, fetches remote HTTP pages and presents bounded text in the native XYS interface.</p><span class="card-foot">HTTP/1.1 <b>в†—</b></span></article>
-        <article class="feature-card"><div class="feature-icon">в—‡</div><div class="feature-number">05 / CRYPTO</div><h3>Security foundations</h3><p>SHA-256, AES-128-GCM, HMAC-DRBG, RFC 7748 X25519 and TLS 1.3 ClientHello/SNI, ServerHello parsing, X25519 key agreement, handshake key derivation and protected-record primitives, all covered by boot-time tests. Certificate authentication and live transport remain in development.</p><span class="card-foot">BUILD 0013 <b>в†—</b></span></article>
-        <article class="feature-card"><div class="feature-icon">в–Ґ</div><div class="feature-number">06 / INTERFACE</div><h3>Forest-green shell</h3><p>GOP-rendered desktop with structured panels, console, keyboard navigation and a unified System Manager registry.</p><span class="card-foot">1280 Г— 800 GOP <b>в†—</b></span></article>
+        <article class="feature-card"><div class="feature-icon">+</div><div class="feature-number">01 / KERNEL</div><h3>Independent core</h3><p>Freestanding C++20 kernel with versioned boot handoff, GDT, IDT, exception diagnostics and XYS-owned page tables.</p><span class="card-foot">x86-64 LONG MODE <b> - </b></span></article>
+        <article class="feature-card"><div class="feature-icon">+</div><div class="feature-number">02 / MEMORY</div><h3>Memory ownership</h3><p>Physical frame allocator built from the UEFI memory map, with managed-frame tracking and allocation guards.</p><span class="card-foot">PMM + VMM <b> - </b></span></article>
+        <article class="feature-card"><div class="feature-icon">+</div><div class="feature-number">03 / NETWORK</div><h3>Native networking</h3><p>QEMU E1000 driver, DMA rings, Ethernet, ARP, DHCP, DNS, a polling TCP client and HTTP/1.1.</p><span class="card-foot">LIVE HTTP / HTTPS IN DEVELOPMENT <b> - </b></span></article>
+        <article class="feature-card"><div class="feature-icon">+</div><div class="feature-number">04 / BROWZER</div><h3>Built-in browser</h3><p>BROWZER resolves hostnames, fetches remote HTTP pages and presents bounded text in the native XYS interface.</p><span class="card-foot">HTTP/1.1 <b> - </b></span></article>
+        <article class="feature-card"><div class="feature-icon">+</div><div class="feature-number">05 / CRYPTO</div><h3>Security foundations</h3><p>SHA-256, AES-128-GCM, HMAC-DRBG, RFC 7748 X25519 and TLS 1.3 ClientHello/SNI, ServerHello parsing, X25519 key agreement, handshake key derivation and protected-record primitives, all covered by boot-time tests. Certificate authentication and live transport remain in development.</p><span class="card-foot">BUILD 0013 <b> - </b></span></article>
+        <article class="feature-card"><div class="feature-icon">+</div><div class="feature-number">06 / INTERFACE</div><h3>Forest-green shell</h3><p>GOP-rendered desktop with structured panels, console, keyboard navigation and a unified System Manager registry.</p><span class="card-foot">1280  -  800 GOP <b> - </b></span></article>
       </div>
     </section>
 
     <section class="screenshots shell" id="screenshots">
       <div class="section-heading"><div class="eyebrow">01A / REAL QEMU CAPTURES</div><h2>Booted and tested.<br><em>Not just a mockup.</em></h2></div>
       <div class="shot-grid">
-        <figure><img src="assets/xys-system-qemu.png" alt="XYS forest-green system interface running in QEMU"><figcaption><span>01 / SYSTEM SHELL</span><span>GOP · 1280 × 800</span></figcaption></figure>
+        <figure><img src="assets/xys-system-qemu.png" alt="XYS forest-green system interface running in QEMU"><figcaption><span>01 / SYSTEM SHELL</span><span>GOP  -  1280  -  800</span></figcaption></figure>
         <figure><img src="assets/xys-browzer-http.png" alt="XYS BROWZER displaying a live HTTP response in QEMU"><figcaption><span>02 / BROWZER</span><span>HTTP RESPONSE</span></figcaption></figure>
       </div>
     </section>
@@ -76,11 +76,11 @@
       <div class="shell architecture-inner">
         <div><div class="eyebrow">02 / UNDER THE HOOD</div><h2>Every layer.<br><em>Under our control.</em></h2><p class="architecture-copy">A deliberately small dependency surface. No hosted C++ runtime, no exceptions, no RTTI and no Python in the boot or kernel path.</p></div>
         <div class="stack">
-          <div class="stack-row"><span>06</span><strong>BROWZER / XYS UI</strong><small>GOP В· PS/2 В· Console</small></div>
-          <div class="stack-row"><span>05</span><strong>NETWORK SERVICES</strong><small>HTTP В· TCP В· DNS В· DHCP</small></div>
-          <div class="stack-row"><span>04</span><strong>DEVICE DRIVERS</strong><small>PCI В· Intel E1000 В· DMA</small></div>
-          <div class="stack-row"><span>03</span><strong>MEMORY & FIRMWARE</strong><small>PMM В· VMM В· ACPI</small></div>
-          <div class="stack-row"><span>02</span><strong>CPU ARCHITECTURE</strong><small>GDT В· IDT В· Exceptions</small></div>
+          <div class="stack-row"><span>06</span><strong>BROWZER / XYS UI</strong><small>GOP  -  PS/2  -  Console</small></div>
+          <div class="stack-row"><span>05</span><strong>NETWORK SERVICES</strong><small>HTTP  -  TCP  -  DNS  -  DHCP</small></div>
+          <div class="stack-row"><span>04</span><strong>DEVICE DRIVERS</strong><small>PCI  -  Intel E1000  -  DMA</small></div>
+          <div class="stack-row"><span>03</span><strong>MEMORY & FIRMWARE</strong><small>PMM  -  VMM  -  ACPI</small></div>
+          <div class="stack-row"><span>02</span><strong>CPU ARCHITECTURE</strong><small>GDT  -  IDT  -  Exceptions</small></div>
           <div class="stack-row stack-base"><span>01</span><strong>XYS KERNEL</strong><small>Freestanding C++20 / x86-64</small></div>
         </div>
       </div>
@@ -89,17 +89,17 @@
     <section class="section shell" id="build">
       <div class="section-heading"><div class="eyebrow">03 / CURRENT BUILD</div><h2>Measured progress.<br><em>Verified at boot.</em></h2></div>
       <div class="build-panel">
-        <div class="build-main"><div class="build-tag"><span></span> LATEST VERIFIED MILESTONE</div><div class="build-version">0013</div><h3>Cryptographic foundations</h3><p>TLS 1.3 ClientHello/SNI construction, ServerHello parsing, X25519 key agreement, handshake-key derivation, Finished verification and authenticated record protection now pass deterministic tests during kernel startup. The existing network path also passes its QEMU DHCP, DNS and HTTP regression.</p><div class="build-downloads"><a class="button button-primary" href="downloads/XYS-BUILD-0013-UEFI.zip" download>Download full UEFI package ↓</a><a class="button button-quiet" href="downloads/BOOTX64.EFI" download>EFI image only ↓</a><a class="button button-quiet" href="https://github.com/GicoLabs/XYS">Browse source ↗</a></div><div class="build-stats"><div><small>EFI IMAGE</small><strong>107,008 <small>bytes</small></strong></div><div><small>TRANSLATION UNITS</small><strong>15</strong></div><div><small>TEST ENVIRONMENT</small><strong>QEMU 11.1</strong></div></div></div>
-        <div class="build-log"><div class="log-head"><span>BOOT / SERIAL LOG</span><span>QEMU</span></div><div class="log-lines"><p><b>OK</b> BOOTINFO V3 VALIDATED</p><p><b>OK</b> SHA256 / HMAC / HKDF TESTS PASSED</p><p><b>OK</b> AES-128-GCM AUTH TESTS PASSED</p><p><b>OK</b> E1000 LINK UP</p><p><b>OK</b> DHCP LEASE ACQUIRED</p><p><b>OK</b> DNS example.com RESOLVED</p><p><b>OK</b> HTTP STATUS 200</p><p class="log-dim">XYS://kernel <span class="cursor">в–Њ</span></p></div></div>
+        <div class="build-main"><div class="build-tag"><span></span> LATEST VERIFIED MILESTONE</div><div class="build-version">0013</div><h3>Cryptographic foundations</h3><p>TLS 1.3 ClientHello/SNI construction, ServerHello parsing, X25519 key agreement, handshake-key derivation, Finished verification and authenticated record protection now pass deterministic tests during kernel startup. The existing network path also passes its QEMU DHCP, DNS and HTTP regression.</p><div class="build-downloads"><a class="button button-primary" href="downloads/XYS-BUILD-0013-UEFI.zip" download>Download full UEFI package  - </a><a class="button button-quiet" href="downloads/BOOTX64.EFI" download>EFI image only  - </a><a class="button button-quiet" href="https://github.com/GicoLabs/XYS">Browse source  - </a></div><div class="build-stats"><div><small>EFI IMAGE</small><strong>107,008 <small>bytes</small></strong></div><div><small>TRANSLATION UNITS</small><strong>15</strong></div><div><small>TEST ENVIRONMENT</small><strong>QEMU 11.1</strong></div></div></div>
+        <div class="build-log"><div class="log-head"><span>BOOT / SERIAL LOG</span><span>QEMU</span></div><div class="log-lines"><p><b>OK</b> BOOTINFO V3 VALIDATED</p><p><b>OK</b> SHA256 / HMAC / HKDF TESTS PASSED</p><p><b>OK</b> AES-128-GCM AUTH TESTS PASSED</p><p><b>OK</b> E1000 LINK UP</p><p><b>OK</b> DHCP LEASE ACQUIRED</p><p><b>OK</b> DNS example.com RESOLVED</p><p><b>OK</b> HTTP STATUS 200</p><p class="log-dim">XYS://kernel <span class="cursor"> - </span></p></div></div>
       </div>
       <div class="build-warning"><span>!</span><p><strong>Development status:</strong> XYS is an experimental operating system. HTTPS/TLS, certificate validation, full TCP reliability, modern HTML rendering and physical-hardware support are not implemented yet. The current browser uses plain HTTP.</p></div>
     </section>
 
-    <section class="roadmap-section" id="roadmap"><div class="shell roadmap-inner"><div><div class="eyebrow">04 / WHAT COMES NEXT</div><h2>Build the whole stack.<br><em>One verified layer at a time.</em></h2></div><div class="roadmap-list"><div><span class="roadmap-state current">IN PROGRESS</span><strong>TLS 1.3 live handshake & certificate validation</strong><small>ECDHE В· key schedule В· record layer В· X.509</small></div><div><span class="roadmap-state">PLANNED</span><strong>Reliable transport</strong><small>Retransmission В· receive windows В· teardown</small></div><div><span class="roadmap-state">PLANNED</span><strong>Browser rendering</strong><small>HTML tokenizer В· layout В· images</small></div><div><span class="roadmap-state">PLANNED</span><strong>Hardware expansion</strong><small>APIC В· IRQ В· timers В· broader NIC support</small></div></div></div></section>
+    <section class="roadmap-section" id="roadmap"><div class="shell roadmap-inner"><div><div class="eyebrow">04 / WHAT COMES NEXT</div><h2>Build the whole stack.<br><em>One verified layer at a time.</em></h2></div><div class="roadmap-list"><div><span class="roadmap-state current">IN PROGRESS</span><strong>TLS 1.3 live handshake & certificate validation</strong><small>ECDHE  -  key schedule  -  record layer  -  X.509</small></div><div><span class="roadmap-state">PLANNED</span><strong>Reliable transport</strong><small>Retransmission  -  receive windows  -  teardown</small></div><div><span class="roadmap-state">PLANNED</span><strong>Browser rendering</strong><small>HTML tokenizer  -  layout  -  images</small></div><div><span class="roadmap-state">PLANNED</span><strong>Hardware expansion</strong><small>APIC  -  IRQ  -  timers  -  broader NIC support</small></div></div></div></section>
 
     <section class="closing shell"><div class="closing-mark">X</div><div><div class="eyebrow">XYS / UNIVERSAL SYSTEM</div><h2>Start at the<br><em>lowest layer.</em></h2></div><p>Independent by design.<br>Engineered layer by layer.</p></section>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#top"><span class="brand-mark">X</span><span>XYS<span class="brand-dot">.</span></span></a><span>В© 2026 Gico Labs В· Experimental OS project</span><a href="#top">BACK TO TOP в†‘</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#top"><span class="brand-mark">X</span><span>XYS<span class="brand-dot">.</span></span></a><span> -  2026 Gico Labs  -  Experimental OS project</span><a href="#top">BACK TO TOP  - </a></div></footer>
   <script src="script.js"></script>
 </body>
 </html>
