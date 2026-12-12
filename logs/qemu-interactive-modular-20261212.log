@@ -1,0 +1,65 @@
+XYS INTERACTIVE MODULAR MILESTONE — 2026-12-12
+
+BUILD
+Command: .\build.ps1
+Result: PASS (-Wall -Wextra -Werror)
+Translation units: 8
+EFI size: 32,256 bytes
+SHA-256: 263B264AD7C21A8323B20E1187154C00763A2B97D5B87464E55FB6D9C40F940F
+
+QEMU
+Command: .\run.ps1
+Machine: Q35 / UEFI / 256 MiB
+GOP: 1280 x 800
+Result: PASS — kernel reaches interactive PS/2 polling loop.
+
+SERIAL
+XYS: UEFI ENTRY REACHED
+XYS: GOP FRAMEBUFFER DISCOVERED
+XYS: ACPI RSDP DISCOVERED
+XYS KERNEL: CONTROL TRANSFERRED
+XYS: BOOTINFO V2 VALIDATED
+XYS: GDT INSTALLED AND VERIFIED
+XYS: IDT INSTALLED AND VERIFIED (32 CPU EXCEPTIONS)
+XYS: VMM ACTIVE — XYS PML4 / 16 GiB IDENTITY MAP VERIFIED
+XYS: PMM READY — ALLOC/FREE/DOUBLE-FREE GUARDS VERIFIED
+XYS: SYSTEM MANAGER SERVICE REGISTRY INITIALIZED
+XYS: ACPI XSDT VALID
+XYS: GOP FRAMEBUFFER READY 1280 x 800
+XYS: PIXEL-PRECISE BIOS INTERFACE RENDERED
+XYS: PS/2 KEYBOARD POLLING ACTIVE
+XYS: INTERACTIVE CONSOLE READY — TYPE HELP
+
+INTERACTION TESTS
+- QEMU monitor sendkey sequence "help" verified console input and command execution.
+- F2 verified DEVICE MANAGER section selection.
+- "sm" command verified XYS SM section and five registered RUNNING services.
+- F6 verified inspector visibility toggle.
+- F7 verified navigation visibility toggle and center workspace resize.
+- F8 verified focus cycling path.
+- Framebuffer captures:
+  - xys-final.png — BIOS cobalt theme and DEVICE MANAGER.
+  - xys-sm.png — XYS SM registry.
+  - panel-sidebars-hidden.png — both sidebars hidden, workspace expanded.
+  - xys-modular-sm.png — XYS SM after subsystem extraction.
+  - xys-modular-panel.png — inspector hidden after subsystem extraction.
+
+SOURCE MODULES
+src/boot/uefi_main.cpp
+src/kernel/kernel.cpp
+src/arch/x86_64/descriptors.cpp
+src/arch/x86_64/vmm.cpp
+src/memory/pmm.cpp
+src/firmware/acpi.cpp
+src/ui/ui.cpp
+src/system/system_manager.cpp
+
+LIMITATIONS
+- PS/2 keyboard uses polling, not IRQs.
+- No mouse/USB HID.
+- No APIC/IOAPIC routing or timer IRQ.
+- VMM remains static 16 GiB identity mapping.
+- No kernel heap or user mode.
+- XYS SM is a registry foundation, not a full service supervisor.
+- Panel visibility/focus works; movable/resizable windows are not yet implemented.
+- Temporary 5x7 bitmap font is scaled 2x; XYS SHRIPT is pending.

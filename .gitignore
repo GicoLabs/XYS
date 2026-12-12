@@ -1,0 +1,25 @@
+# Compiler outputs
+/build/
+*.obj
+*.pdb
+*.ilk
+*.map
+
+# Generated UEFI variables / local emulator state
+/esp/NvVars
+*.qcow2
+*.raw
+
+# Keep useful verification logs and selected previews only
+/logs/*
+!/logs/*.log
+!/logs/xys-green-0005.png
+!/logs/xys-browzer-http-stream-final.png
+!/logs/xys-site-preview.png
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+/dist/

@@ -1,0 +1,31 @@
+XYS FOREST-GREEN THEME — BUILD 0005 — 2026-12-12
+
+VISUAL UPDATE
+- Background: RGB(0,92,42) deep forest green.
+- Panel: RGB(0,58,29) dark green.
+- System bars: RGB(0,126,58) emerald.
+- Construction grid: RGB(0,108,49), 16 px pitch.
+- Primary text: white.
+- Secondary text: RGB(190,226,198) pale green.
+- Active accent: RGB(150,255,112) leaf green.
+- Panel outlines: RGB(192,192,192), 3 px.
+- Inspector separators: 2 px silver gray.
+- Bitmap font remains 5x7 rasterized at 2x.
+
+BUILD
+- Command: .\build.ps1
+- Result: PASS with -Wall -Wextra -Werror.
+- Translation units: 8.
+- EFI artifact size: 32,256 bytes.
+- SHA-256: F2EE37952B74799DD091E9F4B9AFFF818C684F0D71CD24039C0AF48AD54CC3F5
+
+QEMU
+- Command: .\run.ps1
+- Machine: Q35 / UEFI / 256 MiB.
+- GOP: 1280 x 800.
+- Result: PASS — kernel reaches interactive PS/2 polling loop.
+- Serial confirms: BOOTINFO, GDT, IDT, VMM, PMM, XYS SM, ACPI, GOP, green interface, keyboard polling and interactive console.
+- Framebuffer capture: logs\xys-green-0005.png.
+- QEMU remains running after verification.
+
+NO KERNEL OR BOOT ABI CHANGES IN THIS THEME UPDATE.

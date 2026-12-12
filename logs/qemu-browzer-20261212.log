@@ -1,0 +1,42 @@
+XYS BROWZER MILESTONE — BUILD 0006 — 2026-12-12
+
+IMPLEMENTATION
+- Added independent browser core: src/browser/browser.cpp and include/xys/browser/browser.hpp.
+- Added six built-in local catalog records: Google, Wikipedia, YouTube, GitHub, MDN Web Docs and Internet Archive.
+- Every record carries title, URL, description, domain and a custom 8x8 icon bitmap with foreground/background colors.
+- Search matching is case-insensitive substring matching over title, URL, domain and description.
+- BROWZER UI is integrated into the XYS framebuffer shell.
+- F10 opens BROWZER; console command "browser" also opens it.
+- Type query and press Enter to search local catalog.
+- Up/Down selects results; Enter opens selected page preview; Escape returns to results or exits.
+- Direct HTTP/HTTPS address strings are parsed into a clearly marked offline URL preview.
+- Browser is registered as the sixth XYS SM service.
+
+VERIFICATION
+- Build command: .\build.ps1
+- Result: PASS with -Wall -Wextra -Werror.
+- Translation units: 9.
+- EFI image size: 42,496 bytes.
+- SHA-256: D8628B1BBAB2F7061B2D1567ADB04B25729496D38AA20ABE2D69774E3DED2E0E
+- QEMU: UEFI boot succeeded; kernel reached interactive keyboard polling.
+- QEMU keyboard test: F10 opened BROWZER, query "wikipedia" returned a local catalog result, Enter opened page preview, Escape returned to results.
+- Framebuffer captures: logs\xys-browzer-search-final.png, logs\xys-browzer-page-final.png, logs\xys-browzer-back-final.png.
+
+IMPORTANT LIMITATIONS
+- Live internet search is not implemented.
+- No Ethernet/Wi-Fi NIC driver, PCI network discovery, DNS, TCP/IP, UDP, TLS or HTTP client yet.
+- No HTML parser, CSS layout engine, remote image decoding or JavaScript runtime.
+- The shown page is a local pixel-preview mock, not a downloaded remote webpage.
+- The 8x8 site icons are embedded bitmap masks, not fetched favicons.
+- This milestone is a real interactive browser shell and local catalog, not a live web browser.
+
+NEXT TECHNICAL MILESTONE
+1. PCI device enumeration and a supported virtual NIC (QEMU e1000 or virtio-net).
+2. Ethernet frame TX/RX and ARP.
+3. IPv4, ICMP and UDP.
+4. DNS resolver.
+5. TCP retransmission/window/connection state.
+6. TLS 1.2/1.3 and certificate validation.
+7. HTTP/1.1 client, redirect handling and bounded response buffers.
+8. HTML tokenizer/tree and a deliberately constrained CSS box/layout engine.
+9. PNG/JPEG decoding and conversion into XYS pixel raster surfaces.

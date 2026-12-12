@@ -1,0 +1,32 @@
+# XYS TLS Cryptographic Core - BUILD 0013 - 2026-12-12
+
+## Build
+- LLVM/Clang + LLD 23.1.5; freestanding C++20; -Wall -Wextra -Werror.
+- Translation units: 15.
+- EFI image: 107,008 bytes.
+- SHA-256: 1710F66C6A0E9B829A599CB1053AC8B1112B9E4CFC095947E9DFA6499762EECD.
+- Build result: PASS.
+
+## Cryptographic tests at kernel boot
+- SHA-256, HMAC-SHA256 and HKDF-SHA256 known-answer tests: PASS.
+- AES-128-GCM NIST vector, round-trip and tamper rejection: PASS.
+- HMAC-DRBG deterministic vector; UEFI RNG 256-bit seed captured: PASS.
+- X25519 RFC 7748 Alice/Bob public keys and shared-secret vector: PASS.
+- TLS 1.3 HKDF-Expand-Label and derived handshake secret: PASS.
+- Client/server handshake traffic secrets, AES-128-GCM keys and IVs: PASS.
+- TLS 1.3 Finished verify_data deterministic vector: PASS.
+- TLS 1.3 ClientHello/SNI construction and ServerHello/X25519 key_share parsing: PASS.
+- TLS 1.3 protected record seal/open and authentication failure: PASS.
+
+## QEMU network regression
+- E1000 link up; DHCP lease 10.0.2.15/24.
+- DNS example.com resolves.
+- HTTP GET returns status 200; body 127 bytes.
+- Kernel reaches interactive UI and BROWZER HTTP-ready state.
+
+## Still not implemented
+- Live TLS 1.3 ClientHello/ServerHello handshake state machine and transcript integration.
+- Certificate, CertificateVerify, X.509 parser, trust anchors, signature verification, chain validation and hostname verification.
+- HTTPS transport integration in BROWZER; HTTPS remains disabled.
+- TCP retransmission, congestion control, out-of-order buffering and full teardown.
+- QEMU E1000 and IPv4 only; no physical NIC validation.

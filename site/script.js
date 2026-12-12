@@ -1,0 +1,3 @@
+document.documentElement.classList.add("js");
+const reveal = new IntersectionObserver((entries) => { for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-visible"); reveal.unobserve(entry.target); } }, { threshold: 0.12 });
+document.querySelectorAll(".feature-card,.stack-row,.build-panel,.roadmap-list>div").forEach((item) => { item.classList.add("reveal"); reveal.observe(item); });

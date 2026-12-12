@@ -1,0 +1,69 @@
+# XYS Network Milestone — BUILD 0008 — 2026-12-12
+
+## Build
+- Root: D:\GicoLabs\XYS
+- Toolchain: LLVM/Clang + LLD 23.1.5, freestanding C++20, -Wall -Wextra -Werror.
+- Translation units: 10.
+- EFI image: 66,048 bytes.
+- SHA-256: C2FF4122CFCA66F1BC969762E8664A9AD66647BC0C075ECB3BA1F06A6B11B804.
+- Build result: PASS.
+
+## QEMU configuration
+- QEMU 11.1.0, Q35, 256 MiB, UEFI.
+- NIC: Intel E1000 / 82540EM.
+- Network backend: QEMU user-mode networking.
+- run.ps1 attaches -netdev user,id=xysnet and -device e1000,netdev=xysnet.
+
+## Verified boot and network path
+1. PCI scan discovers Intel 82540EM 8086:100E.
+2. BAR0 MMIO: 0x81040000.
+3. MAC: 52:54:00:12:34:56; link up.
+4. TX/RX DMA descriptor rings initialized.
+5. DHCP Discover -> Offer -> Request -> ACK.
+6. Lease: 10.0.2.15/24.
+7. Gateway: 10.0.2.2.
+8. DNS: 10.0.2.3.
+9. DNS A lookup for example.com succeeds.
+10. TCP handshake to the resolved endpoint succeeds.
+11. Boot self-test HTTP/1.1 GET returns status 200 and 127 body bytes.
+
+## TCP/HTTP hardening
+- IPv4 header checksum and TCP pseudo-header checksum are validated for received HTTP packets.
+- TCP tracks the next expected peer sequence number, acknowledges in-order payload and sends a duplicate ACK when an unexpected sequence number arrives.
+- Ordered response bytes are collected in a bounded 8 KiB buffer.
+- This is not a full TCP implementation: no retransmission timers, congestion control, receive-window management, out-of-order buffering or complete connection teardown.
+- HTTP response parsing handles Content-Length and chunked transfer encoding.
+- QEMU BROWZER test to http://example.com verified HTTP 200 and clean body text; chunk framing bytes (chunk-size lines and terminal zero chunk) are removed.
+- Screenshot: logs\xys-browzer-http-stream-final.png.
+
+## BROWZER
+- Browser core calls xys::net::http_get(host,path,...).
+- Enter a hostname such as example.com, or an http://host/path URL.
+- Remote response text is displayed in the forest-green pixel UI.
+- HTML tags are stripped and basic head/style/script blocks are skipped.
+- Six-entry local catalog remains; it is not a live web-search provider.
+
+## Files changed in this milestone
+- src/net/network.cpp
+- README.md
+- PROJECT_STATE.md
+- docs/ARCHITECTURE.md
+- logs/qemu-network-20261212.log
+- logs/xys-browzer-http-stream-final.png
+
+## Current limitations
+- Only QEMU E1000 and IPv4 are supported; no physical NIC validation.
+- Polling-based RX/TX, DHCP, DNS and TCP.
+- TCP has no retransmission, congestion control, window scaling, out-of-order buffering or full teardown.
+- HTTP is plain HTTP/1.1 on port 80. No TLS/HTTPS, certificate validation, redirects, persistent connections or compressed content.
+- Content-Length and chunked transfer decoding are implemented.
+- No live web search provider.
+- No full HTML DOM, CSS layout, image decoding or JavaScript.
+
+## Next engineering stages
+1. TCP retransmission timers, retry policy, window handling, out-of-order buffering and FIN/RST teardown.
+2. TLS 1.2/1.3, cryptographic primitives and certificate-chain validation for HTTPS.
+3. HTTP redirects and connection reuse.
+4. HTML tokenizer/tree and constrained CSS layout/raster engine; then image decoding.
+5. Remote search and fetched 8x8 favicons.
+6. Continue kernel IRQ/APIC/timer and VMM/heap work.
